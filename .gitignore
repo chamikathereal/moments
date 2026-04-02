@@ -1,7 +1,6 @@
 # Node
 node_modules/
 .next/
-.env
 
 # Java
 target/
@@ -10,8 +9,8 @@ target/
 
 # IDE
 .idea/
-.vscode/
 
 # OS
 .DS_Store
 Thumbs.db
+config.bat

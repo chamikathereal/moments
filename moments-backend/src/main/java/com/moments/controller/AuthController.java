@@ -16,6 +16,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+ import com.moments.dto.VerifyOtpRequest;
+ import io.swagger.v3.oas.annotations.Operation;
+ import io.swagger.v3.oas.annotations.responses.ApiResponse;
+ import io.swagger.v3.oas.annotations.responses.ApiResponses;
+
 import java.time.LocalDateTime;
 
 @RestController
@@ -79,5 +84,24 @@ public class AuthController {
         );
         //  NEW: Use ResponseEntity instead of raw string
         return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
+    @Operation(
+            summary = "Verify email with OTP",
+            description = "Verifies the user's email using the 6-digit code sent during registration."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Email verified successfully"),
+            @ApiResponse(responseCode = "400", description = "Invalid or expired OTP")
+    })
+    @PostMapping("/verify-otp")
+    public ResponseEntity<ApiResponseDto> verifyOtp(@Valid @RequestBody VerifyOtpRequest request) {
+        userService.verifyUser(request);
+        ApiResponseDto response = new ApiResponseDto(
+                LocalDateTime.now(),
+                HttpStatus.OK.value(),
+                "Email verified successfully. You can now log in."
+        );
+        return new ResponseEntity<>(response, HttpStatus.OK);
     }
 }

@@ -23,4 +23,10 @@ public class User {
     private String email;
 
     private String password;
+
+    private String otpCode;
+    private java.time.LocalDateTime otpExpiry;
+
+    @Builder.Default
+    private boolean enabled = false;
 }

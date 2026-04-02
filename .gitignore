@@ -1,0 +1,17 @@
+# Node
+node_modules/
+.next/
+.env
+
+# Java
+target/
+*.log
+*.class
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -2,7 +2,7 @@ import { z } from "zod";
 
 // This schema is the frontend contract for the register form.
 // It gives instant feedback before the API request is sent.
-export const registerSchema = z.object({
+export const signupSchema = z.object({
   firstName: z
     .string()
     .min(1, "First name is required")
@@ -33,4 +33,4 @@ export const registerSchema = z.object({
 
 // Strong typing for the form values.
 // This helps React Hook Form and your submit handler stay type-safe.
-export type RegisterFormValues = z.infer<typeof registerSchema>;
+export type SignupFormValues = z.infer<typeof signupSchema>;

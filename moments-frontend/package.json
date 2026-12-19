@@ -3,11 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node init && next dev",
-    "build": "node init && next build",
-    "start": "node init && next start",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
     "lint": "eslint",
-    "generate:api": "orval --config orval.config.ts"
+    "generate:api": "orval --config orval.config.ts",
+    "predev": "node ../scripts/security-guard.mjs",
+    "prestart": "node ../scripts/security-guard.mjs",
+    "prebuild": "node ../scripts/security-guard.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
